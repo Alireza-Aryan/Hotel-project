@@ -5,7 +5,9 @@ import Loader from "../Loader/Loader";
 function Hotels() {
   const { isLoading, hotels } = useHotels();
   const { currentHotel } = useHotels();
+  console.log(hotels);
   if (isLoading) return <Loader />;
+
   return (
     <div className="searchList">
       <h2>Search Result ({hotels.length})</h2>

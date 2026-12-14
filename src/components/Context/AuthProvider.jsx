@@ -7,12 +7,6 @@ const initialState = {
   isAuthenticated: false,
 };
 
-const FAKE_USER = {
-  name: "alireza",
-  email: "example@gmail.com",
-  password: "1234",
-};
-
 function authReducer(state, action) {
   switch (action.type) {
     case "login":
@@ -20,20 +14,23 @@ function authReducer(state, action) {
         user: action.payload,
         isAuthenticated: true,
       };
-
     case "logout":
       return {
         user: null,
         isAuthenticated: false,
       };
-
-    default: {
-      throw new Error("unknown action");
-    }
+    default:
+      throw new Error("Unknown action!");
   }
 }
 
-export default function AuthProvider({ children }) {
+const FAKE_USER = {
+  name: "alireza",
+  email: "user@gmail.com",
+  password: "1234",
+};
+
+export default function AuthProvier({ children }) {
   const [{ user, isAuthenticated }, dispatch] = useReducer(
     authReducer,
     initialState,
@@ -49,7 +46,14 @@ export default function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated,
+        login,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
